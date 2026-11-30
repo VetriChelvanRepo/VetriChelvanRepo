@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { NavigationEnd, NavigationSkipped, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { NAV_LINKS, SITE } from '../../core/site.config';
 import { Icon } from '../../shared/icon';
@@ -37,7 +37,9 @@ export class Header {
   protected readonly solid = computed(() => this.scrolled() || this.menuOpen());
 
   constructor() {
-    this.router.events.pipe(filter((e) => e instanceof NavigationEnd)).subscribe(() => this.menuOpen.set(false));
+    this.router.events
+      .pipe(filter((e) => e instanceof NavigationEnd || e instanceof NavigationSkipped))
+      .subscribe(() => this.menuOpen.set(false));
   }
 
   protected onScroll(): void {
