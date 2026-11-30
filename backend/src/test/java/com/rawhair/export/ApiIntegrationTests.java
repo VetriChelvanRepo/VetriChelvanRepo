@@ -97,6 +97,17 @@ class ApiIntegrationTests {
     }
 
     @Test
+    void rejectsMessageThatOnlyMeetsMinimumThroughPadding() throws Exception {
+        String body = """
+                {"name":"Amara","email":"amara@example.com","country":"UK","message":"   hi there    "}
+                """;
+        mvc.perform(post("/api/enquiries").contentType(MediaType.APPLICATION_JSON).content(body))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors.message").exists());
+        assertThat(enquiries.count()).isZero();
+    }
+
+    @Test
     void silentlyDropsHoneypotSubmissions() throws Exception {
         String body = """
                 {"name":"Bot","email":"bot@example.com","country":"Nowhere",
