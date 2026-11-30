@@ -60,25 +60,25 @@
           <div class="fields">
             <div class="field" [class.invalid]="invalid('name')">
               <label for="name">Full name *</label>
-              <input id="name" formControlName="name" autocomplete="name" />
+              <input id="name" formControlName="name" maxlength="120" autocomplete="name" />
               @if (invalid('name')) { <span class="field-error">Please tell us your name.</span> }
             </div>
             <div class="field" [class.invalid]="invalid('email')">
               <label for="email">Email *</label>
-              <input id="email" type="email" formControlName="email" autocomplete="email" />
+              <input id="email" type="email" formControlName="email" maxlength="160" autocomplete="email" />
               @if (invalid('email')) { <span class="field-error">Please enter a valid email address.</span> }
             </div>
             <div class="field">
               <label for="phone">Phone / WhatsApp</label>
-              <input id="phone" type="tel" formControlName="phone" autocomplete="tel" />
+              <input id="phone" type="tel" formControlName="phone" maxlength="40" autocomplete="tel" />
             </div>
             <div class="field">
               <label for="company">Company</label>
-              <input id="company" formControlName="company" autocomplete="organization" />
+              <input id="company" formControlName="company" maxlength="160" autocomplete="organization" />
             </div>
             <div class="field" [class.invalid]="invalid('country')">
               <label for="country">Country *</label>
-              <input id="country" formControlName="country" autocomplete="country-name" />
+              <input id="country" formControlName="country" maxlength="80" autocomplete="country-name" />
               @if (invalid('country')) { <span class="field-error">Please tell us where to ship.</span> }
             </div>
             <div class="field">
@@ -92,11 +92,11 @@
             </div>
             <div class="field full">
               <label for="quantity">Estimated quantity</label>
-              <input id="quantity" formControlName="quantity" placeholder="e.g. 5 kg per month, 50 bundles" />
+              <input id="quantity" formControlName="quantity" maxlength="80" placeholder="e.g. 5 kg per month, 50 bundles" />
             </div>
             <div class="field full" [class.invalid]="invalid('message')">
               <label for="message">Your requirements *</label>
-              <textarea id="message" formControlName="message" rows="5" placeholder="Textures, lengths, colours, packaging…"></textarea>
+              <textarea id="message" formControlName="message" maxlength="4000" rows="5" placeholder="Textures, lengths, colours, packaging…"></textarea>
               @if (invalid('message')) { <span class="field-error">Please share a few details (at least 10 characters).</span> }
             </div>
             <div class="hp" aria-hidden="true">
