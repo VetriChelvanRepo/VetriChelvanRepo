@@ -1,0 +1,129 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+}
+.filter {
+  padding: 0.7rem 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.35s var(--ease);
+}
+.filter:hover {
+  border-color: var(--onyx);
+}
+.filter.active {
+  background: var(--onyx);
+  border-color: var(--onyx);
+  color: var(--ivory);
+}
+
+.grid-products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 2rem;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--line);
+  transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+}
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow);
+}
+.media {
+  aspect-ratio: 4 / 3;
+}
+.tag {
+  position: absolute;
+  left: 1rem;
+  top: 1rem;
+  padding: 0.35rem 0.8rem;
+  background: rgba(251, 248, 243, 0.92);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.75rem;
+}
+.body h2 {
+  font-size: 1.65rem;
+}
+.desc {
+  margin: 0.75rem 0 1.25rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+.specs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem 1.25rem;
+  margin: 0 0 1.25rem;
+  padding: 1.25rem 0;
+  border-block: 1px solid var(--line);
+}
+.specs dt {
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.specs dd {
+  margin: 0.2rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+.highlights {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+}
+.highlights li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.highlights app-icon {
+  color: var(--gold);
+}
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: auto;
+}
+.origin {
+  font-size: 0.8rem;
+  font-style: italic;
+  color: var(--muted);
+}
+
+.guide {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: center;
+}
+@media (max-width: 900px) {
+  .guide { grid-template-columns: 1fr; }
+}

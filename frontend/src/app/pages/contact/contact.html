@@ -1,0 +1,122 @@
+<section class="page-hero" style="--page-hero-image: url('/images/salon.webp')">
+  <div class="container">
+    <span class="eyebrow">Contact</span>
+    <h1 class="display-xl">Let's talk <em>hair.</em></h1>
+    <p>
+      Wholesale pricing, samples, private label or a custom order — tell us what you need and our export team will
+      reply within one business day.
+    </p>
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a routerLink="/">Home</a> / Contact</nav>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container contact">
+    <aside class="info" appReveal>
+      <h2 class="display-md">Export office</h2>
+      <ul>
+        <li>
+          <app-icon name="pin" />
+          <div>
+            <span class="label">Visit</span>
+            {{ site.address.street }},<br />{{ site.address.city }}, {{ site.address.region }} {{ site.address.postalCode }},
+            {{ site.address.country }}
+          </div>
+        </li>
+        <li>
+          <app-icon name="mail" />
+          <div><span class="label">Email</span><a [href]="'mailto:' + site.email">{{ site.email }}</a></div>
+        </li>
+        <li>
+          <app-icon name="phone" />
+          <div><span class="label">Call</span><a [href]="'tel:' + site.phone.replaceAll(' ', '')">{{ site.phone }}</a></div>
+        </li>
+        <li>
+          <app-icon name="clock" />
+          <div><span class="label">Hours</span>{{ site.hours }}</div>
+        </li>
+      </ul>
+      <a class="btn whatsapp" [href]="'https://wa.me/' + site.whatsapp" target="_blank" rel="noopener">
+        <app-icon name="whatsapp" /> Chat on WhatsApp
+      </a>
+    </aside>
+
+    <div class="panel" appReveal [revealDelay]="120">
+      @if (status() === 'sent') {
+        <div class="success" role="status">
+          <span class="success-icon"><app-icon name="check" /></span>
+          <h2 class="display-md">Thank you — we've received your enquiry.</h2>
+          <p class="muted">
+            Your reference is <strong>{{ reference() }}</strong>. A member of our export team will be in touch within
+            one business day.
+          </p>
+          <button type="button" class="btn btn-outline" (click)="status.set('idle')">Send another enquiry</button>
+        </div>
+      } @else {
+        <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+          <h2 class="display-md">Wholesale enquiry</h2>
+          <p class="muted intro">Fields marked * are required.</p>
+
+          <div class="fields">
+            <div class="field" [class.invalid]="invalid('name')">
+              <label for="name">Full name *</label>
+              <input id="name" formControlName="name" maxlength="120" autocomplete="name" />
+              @if (invalid('name')) { <span class="field-error">Please tell us your name.</span> }
+            </div>
+            <div class="field" [class.invalid]="invalid('email')">
+              <label for="email">Email *</label>
+              <input id="email" type="email" formControlName="email" maxlength="160" autocomplete="email" />
+              @if (invalid('email')) { <span class="field-error">Please enter a valid email address.</span> }
+            </div>
+            <div class="field">
+              <label for="phone">Phone / WhatsApp</label>
+              <input id="phone" type="tel" formControlName="phone" maxlength="40" autocomplete="tel" />
+            </div>
+            <div class="field">
+              <label for="company">Company</label>
+              <input id="company" formControlName="company" maxlength="160" autocomplete="organization" />
+            </div>
+            <div class="field" [class.invalid]="invalid('country')">
+              <label for="country">Country *</label>
+              <input id="country" formControlName="country" maxlength="80" autocomplete="country-name" />
+              @if (invalid('country')) { <span class="field-error">Please tell us where to ship.</span> }
+            </div>
+            <div class="field">
+              <label for="productInterest">Product of interest</label>
+              <select id="productInterest" formControlName="productInterest">
+                <option value="">Not sure yet / multiple</option>
+                @for (p of products(); track p.slug) {
+                  <option [value]="p.slug">{{ p.name }}</option>
+                }
+              </select>
+            </div>
+            <div class="field full">
+              <label for="quantity">Estimated quantity</label>
+              <input id="quantity" formControlName="quantity" maxlength="80" placeholder="e.g. 5 kg per month, 50 bundles" />
+            </div>
+            <div class="field full" [class.invalid]="invalid('message')">
+              <label for="message">Your requirements *</label>
+              <textarea id="message" formControlName="message" maxlength="4000" rows="5" placeholder="Textures, lengths, colours, packaging…"></textarea>
+              @if (invalid('message')) { <span class="field-error">Please share a few details (at least 10 characters).</span> }
+            </div>
+            <div class="hp" aria-hidden="true">
+              <label for="website">Website</label>
+              <input id="website" formControlName="website" tabindex="-1" autocomplete="off" />
+            </div>
+          </div>
+
+          @if (status() === 'error') {
+            <div class="alert" role="alert">
+              We couldn't send your enquiry online right now.
+              <a [href]="mailtoLink()">Send it by email instead</a> or message us on WhatsApp.
+            </div>
+          }
+
+          <button type="submit" class="btn submit" [disabled]="status() === 'sending'">
+            {{ status() === 'sending' ? 'Sending…' : 'Send enquiry' }} <app-icon name="arrow" />
+          </button>
+        </form>
+      }
+    </div>
+  </div>
+</section>
