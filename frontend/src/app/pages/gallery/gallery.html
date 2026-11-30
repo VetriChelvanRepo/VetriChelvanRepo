@@ -11,7 +11,7 @@
   <div class="container">
     <div class="masonry">
       @for (img of images; track img.src + img.caption; let i = $index) {
-        <button type="button" class="tile img-frame" [class]="img.shape" (click)="open(i)" appReveal [revealDelay]="(i % 4) * 80" [attr.aria-label]="'Open image: ' + img.caption">
+        <button type="button" class="tile img-frame" [class]="img.shape" #tile (click)="open(i, tile)" appReveal [revealDelay]="(i % 4) * 80" [attr.aria-label]="'Open image: ' + img.caption">
           <img [ngSrc]="img.src" [alt]="img.alt" fill sizes="(max-width: 700px) 100vw, 33vw" />
           <span class="caption">{{ img.caption }}</span>
         </button>
@@ -21,7 +21,7 @@
 </section>
 
 @if (current(); as img) {
-  <div class="lightbox" role="dialog" aria-modal="true" [attr.aria-label]="img.caption" (click)="close()">
+  <div #lightbox class="lightbox" role="dialog" (keydown.tab)="trapFocus($any($event))" (keydown.shift.tab)="trapFocus($any($event))" aria-modal="true" [attr.aria-label]="img.caption" (click)="close()">
     <button type="button" class="lb-btn lb-close" (click)="close()" aria-label="Close"><app-icon name="close" /></button>
     <button type="button" class="lb-btn lb-prev" (click)="$event.stopPropagation(); step(-1)" aria-label="Previous image"><app-icon name="chevron-left" /></button>
     <figure (click)="$event.stopPropagation()">
