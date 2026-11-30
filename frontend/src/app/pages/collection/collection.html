@@ -1,0 +1,89 @@
+<section class="page-hero" style="--page-hero-image: url('/images/ocean.webp')">
+  <div class="container">
+    <span class="eyebrow">The collection</span>
+    <h1 class="display-xl">Crafted from <em>pure</em> Indian hair.</h1>
+    <p>
+      Every piece starts as single-donor raw hair with intact, aligned cuticles. Choose your texture, length and
+      finish — we'll take care of the rest. Wholesale pricing is shared on request.
+    </p>
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a routerLink="/">Home</a> / Collection</nav>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="filters" role="tablist" aria-label="Filter by category">
+      @for (f of filters; track f.value) {
+        <button
+          type="button"
+          role="tab"
+          class="filter"
+          [class.active]="active() === f.value"
+          [attr.aria-selected]="active() === f.value"
+          (click)="select(f.value)"
+        >
+          {{ f.label }}
+        </button>
+      }
+    </div>
+
+    <div class="grid-products">
+      @for (product of products(); track product.slug; let i = $index) {
+        <article class="card" appReveal [revealDelay]="(i % 3) * 90">
+          <div class="img-frame media">
+            <img [ngSrc]="product.image" [alt]="product.name" fill sizes="(max-width: 700px) 100vw, 33vw" />
+            <span class="tag">{{ labels[product.category] }}</span>
+          </div>
+          <div class="body">
+            <h2>{{ product.name }}</h2>
+            <p class="desc">{{ product.description }}</p>
+            <dl class="specs">
+              <div><dt>Texture</dt><dd>{{ product.texture }}</dd></div>
+              <div><dt>Lengths</dt><dd>{{ product.lengths }}</dd></div>
+              <div><dt>Colours</dt><dd>{{ product.colors }}</dd></div>
+              <div><dt>MOQ</dt><dd>{{ product.minOrder }}</dd></div>
+            </dl>
+            <ul class="highlights">
+              @for (h of product.highlights; track h) {
+                <li><app-icon name="check" /> {{ h }}</li>
+              }
+            </ul>
+            <div class="foot">
+              <span class="origin">{{ product.origin }}</span>
+              <a routerLink="/contact" [queryParams]="{ product: product.slug }" class="link-arrow">
+                Enquire <app-icon name="arrow" />
+              </a>
+            </div>
+          </div>
+        </article>
+      } @empty {
+        <p class="muted">No products in this category yet — please contact us for custom requirements.</p>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section section-sand">
+  <div class="container guide">
+    <div>
+      <app-section-heading
+        eyebrow="Length guide"
+        title="Finding the right length."
+        subtitle="Raw hair is measured straight. Wavy and curly textures will appear 2–4 inches shorter when worn."
+      />
+      <a routerLink="/contact" class="btn">Request price list <app-icon name="arrow" /></a>
+    </div>
+    <div class="table-wrap" appReveal>
+      <table class="table">
+        <thead>
+          <tr><th>Length</th><th>Falls at</th><th>Full head</th></tr>
+        </thead>
+        <tbody>
+          @for (row of lengthGuide; track row.length) {
+            <tr><td><strong>{{ row.length }}</strong></td><td>{{ row.falls }}</td><td>{{ row.bundles }}</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

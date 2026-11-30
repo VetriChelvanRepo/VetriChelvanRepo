@@ -1,0 +1,189 @@
+:host {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  color: var(--ivory);
+  transition: color 0.4s var(--ease);
+}
+
+.bar {
+  position: relative;
+  height: var(--header-h);
+  transition: height 0.5s var(--ease);
+}
+/* Backdrop lives on a pseudo-element: backdrop-filter on .bar itself would become the
+   containing block for the fixed mobile menu and clip it to the header height. */
+.bar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transition: background 0.5s var(--ease), box-shadow 0.5s var(--ease);
+}
+
+:host(.solid) {
+  color: var(--onyx);
+}
+:host(.solid) .bar {
+  --header-h: 72px;
+}
+:host(.solid) .bar::before {
+  background: rgba(251, 248, 243, 0.92);
+  backdrop-filter: saturate(160%) blur(14px);
+  box-shadow: 0 1px 0 var(--line);
+}
+
+.bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  gap: 2rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+.brand-mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-style: italic;
+}
+.brand-mark::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px solid var(--gold);
+  transform: rotate(45deg);
+}
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+.brand-sub {
+  margin-top: 0.3rem;
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.nav ul {
+  display: flex;
+  gap: clamp(1.25rem, 2.2vw, 2.25rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nav a:not(.btn) {
+  position: relative;
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding-block: 0.5rem;
+}
+.nav a:not(.btn)::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transition: transform 0.45s var(--ease);
+}
+.nav a:not(.btn):hover::after,
+.nav a.active::after {
+  transform: scaleX(1);
+}
+.nav-cta {
+  display: none;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.quote {
+  padding: 0.85rem 1.5rem;
+}
+.toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 0;
+  background: none;
+  font-size: 1.6rem;
+  cursor: pointer;
+}
+
+@media (max-width: 1080px) {
+  .toggle {
+    display: grid;
+  }
+  .quote {
+    display: none;
+  }
+  .nav {
+    position: fixed;
+    inset: var(--header-h) 0 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 2.5rem var(--gutter) 3rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--onyx);
+    color: var(--ivory);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-12px);
+    transition: opacity 0.4s var(--ease), transform 0.4s var(--ease), visibility 0.4s;
+  }
+  .nav.open {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  .nav ul {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .nav a:not(.btn) {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 2rem;
+    letter-spacing: 0;
+    text-transform: none;
+    padding-block: 0.6rem;
+    border-bottom: 1px solid var(--line-light);
+  }
+  .nav a:not(.btn)::after {
+    display: none;
+  }
+  .nav a.active {
+    color: var(--gold-soft);
+  }
+  .nav-cta {
+    display: inline-flex;
+  }
+}
