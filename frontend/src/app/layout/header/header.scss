@@ -7,8 +7,18 @@
 }
 
 .bar {
+  position: relative;
   height: var(--header-h);
-  transition: background 0.5s var(--ease), box-shadow 0.5s var(--ease), height 0.5s var(--ease);
+  transition: height 0.5s var(--ease);
+}
+/* Backdrop lives on a pseudo-element: backdrop-filter on .bar itself would become the
+   containing block for the fixed mobile menu and clip it to the header height. */
+.bar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transition: background 0.5s var(--ease), box-shadow 0.5s var(--ease);
 }
 
 :host(.solid) {
@@ -16,6 +26,8 @@
 }
 :host(.solid) .bar {
   --header-h: 72px;
+}
+:host(.solid) .bar::before {
   background: rgba(251, 248, 243, 0.92);
   backdrop-filter: saturate(160%) blur(14px);
   box-shadow: 0 1px 0 var(--line);
