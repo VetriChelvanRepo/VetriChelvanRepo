@@ -1,0 +1,58 @@
+<footer class="footer">
+  <div class="container">
+    <div class="cta">
+      <h2 class="display-lg">Let's craft your <em>next collection</em> together.</h2>
+      <a routerLink="/contact" class="btn btn-light">
+        Start an enquiry <app-icon name="arrow" />
+      </a>
+    </div>
+
+    <div class="cols">
+      <div class="col about">
+        <a routerLink="/" class="brand">{{ site.name }}</a>
+        <p>{{ site.tagline }}. Trusted by salons, distributors and luxury hair brands since {{ site.founded }}.</p>
+        <div class="social">
+          <a [href]="site.social.instagram" target="_blank" rel="noopener" aria-label="Instagram"><app-icon name="instagram" /></a>
+          <a [href]="site.social.facebook" target="_blank" rel="noopener" aria-label="Facebook"><app-icon name="facebook" /></a>
+          <a [href]="site.social.linkedin" target="_blank" rel="noopener" aria-label="LinkedIn"><app-icon name="linkedin" /></a>
+        </div>
+      </div>
+
+      <div class="col">
+        <h3>Explore</h3>
+        <ul>
+          @for (link of links; track link.path) {
+            <li><a [routerLink]="link.path">{{ link.label }}</a></li>
+          }
+          <li><a routerLink="/contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="col">
+        <h3>Collection</h3>
+        <ul>
+          <li><a routerLink="/collection" [queryParams]="{ category: 'BULK' }">Raw Bulk Hair</a></li>
+          <li><a routerLink="/collection" [queryParams]="{ category: 'WEFT' }">Machine & Hand-tied Wefts</a></li>
+          <li><a routerLink="/collection" [queryParams]="{ category: 'CLOSURE' }">Lace Closures</a></li>
+          <li><a routerLink="/collection" [queryParams]="{ category: 'FRONTAL' }">Lace Frontals</a></li>
+          <li><a routerLink="/collection" [queryParams]="{ category: 'WIG' }">Custom Wigs</a></li>
+        </ul>
+      </div>
+
+      <div class="col">
+        <h3>Contact</h3>
+        <ul class="contact">
+          <li><app-icon name="pin" /><span>{{ site.address.street }}, {{ site.address.city }} {{ site.address.postalCode }}, {{ site.address.country }}</span></li>
+          <li><app-icon name="mail" /><a [href]="'mailto:' + site.email">{{ site.email }}</a></li>
+          <li><app-icon name="phone" /><a [href]="'tel:' + site.phone.replaceAll(' ', '')">{{ site.phone }}</a></li>
+          <li><app-icon name="clock" /><span>{{ site.hours }}</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="legal">
+      <span>© {{ year }} {{ site.name }}. All rights reserved.</span>
+      <span>Ethically sourced · Made in India · Shipped worldwide</span>
+    </div>
+  </div>
+</footer>

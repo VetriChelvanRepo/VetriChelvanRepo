@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: rawhair
+      POSTGRES_USER: rawhair
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-rawhair}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rawhair -d rawhair"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/rawhair
+      DB_USERNAME: rawhair
+      DB_PASSWORD: ${DB_PASSWORD:-rawhair}
+      CORS_ALLOWED_ORIGINS: http://localhost:8081
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "8081:80"
+    depends_on:
+      - backend
+
+volumes:
+  db-data:
