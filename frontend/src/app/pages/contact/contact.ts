@@ -90,6 +90,7 @@ export class Contact implements OnInit {
     const v = this.form.getRawValue();
     const body = [
       `Name: ${v.name}`,
+      `Email: ${v.email}`,
       `Company: ${v.company}`,
       `Country: ${v.country}`,
       `Phone: ${v.phone}`,
