@@ -35,7 +35,7 @@ public class EnquiryService {
                 blankToNull(request.phone()), blankToNull(request.company()), request.country().trim(),
                 blankToNull(request.productInterest()), blankToNull(request.quantity()), request.message().trim(),
                 now));
-        log.info("New enquiry {} from {}", saved.getReference(), saved.getCountry());
+        log.info("New enquiry {}", saved.getReference());
         return new EnquiryResponse(saved.getReference(), saved.getCreatedAt());
     }
 
