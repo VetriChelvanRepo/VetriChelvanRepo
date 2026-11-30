@@ -1,0 +1,181 @@
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-media">
+    <img ngSrc="/images/hero.webp" alt="Woman with long, glossy natural hair" fill priority />
+  </div>
+  <div class="container hero-content">
+    <span class="eyebrow hero-eyebrow">Since {{ site.founded }} · Chennai, India</span>
+    <h1 class="display-xl">
+      Pure Indian raw hair,<br />
+      <em>crafted for the world's</em> finest salons.
+    </h1>
+    <p class="hero-lead">
+      Single-donor temple hair with intact, aligned cuticles — ethically sourced, gently cleansed and exported to
+      distributors and luxury brands across 40+ countries.
+    </p>
+    <div class="hero-actions">
+      <a routerLink="/collection" class="btn btn-light">Explore the collection <app-icon name="arrow" /></a>
+      <a routerLink="/contact" class="btn btn-outline-light">Wholesale enquiry</a>
+    </div>
+    <ul class="hero-trust">
+      <li><app-icon name="check" /> 100% unprocessed</li>
+      <li><app-icon name="check" /> Cuticle aligned</li>
+      <li><app-icon name="check" /> Worldwide express shipping</li>
+    </ul>
+  </div>
+  <a href="#intro" class="scroll-cue" aria-label="Scroll to introduction"><span></span></a>
+</section>
+
+<!-- Stats -->
+<section class="stats" aria-label="Key figures">
+  <div class="container stats-grid">
+    @for (stat of stats; track stat.label; let i = $index) {
+      <div class="stat" appReveal [revealDelay]="i * 100">
+        <strong>{{ stat.value }}</strong>
+        <span>{{ stat.label }}</span>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- Intro -->
+<section class="section intro" id="intro">
+  <div class="container intro-grid">
+    <div class="intro-media" appReveal>
+      <div class="img-frame tall">
+        <img ngSrc="/images/heritage.webp" alt="Long wavy hair falling down a woman's back" fill sizes="(max-width: 900px) 100vw, 50vw" />
+      </div>
+      <div class="intro-badge">
+        <strong>{{ years }}</strong>
+        <span>years of<br />heritage</span>
+      </div>
+    </div>
+    <div class="intro-copy">
+      <app-section-heading
+        eyebrow="Our heritage"
+        title="Rooted in tradition, refined for the global market."
+      />
+      <div appReveal [revealDelay]="120">
+        <p class="lead">
+          For centuries, devotees in South India have offered their hair at temples as an act of gratitude. We work
+          directly with temples and rural communities to transform that offering into the world's most sought-after
+          raw hair — responsibly, transparently and with deep respect for its origin.
+        </p>
+        <p class="muted">
+          Every bundle that leaves our Chennai atelier is traceable to its source, sorted by hand and inspected strand
+          by strand. The result is hair that looks, moves and ages like your own.
+        </p>
+        <a routerLink="/about" class="link-arrow">Discover our story <app-icon name="arrow" /></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured collection -->
+<section class="section section-sand">
+  <div class="container">
+    <div class="heading-row">
+      <app-section-heading
+        eyebrow="Signature collection"
+        title="Hair that speaks for itself."
+        subtitle="From raw bulk to hand-ventilated HD lace — each piece begins with single-donor Indian hair."
+      />
+      <a routerLink="/collection" class="link-arrow" appReveal>View full collection <app-icon name="arrow" /></a>
+    </div>
+
+    <div class="products">
+      @for (product of featured(); track product.slug; let i = $index) {
+        <article class="product" appReveal [revealDelay]="i * 90">
+          <a [routerLink]="'/collection'" [queryParams]="{ category: product.category }" class="img-frame product-media">
+            <img [ngSrc]="product.image" [alt]="product.name" fill sizes="(max-width: 700px) 100vw, 25vw" />
+            <span class="product-tag">{{ categoryLabels[product.category] }}</span>
+          </a>
+          <div class="product-body">
+            <h3>{{ product.name }}</h3>
+            <p>{{ product.texture }} · {{ product.lengths }}</p>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Why us -->
+<section class="section">
+  <div class="container">
+    <app-section-heading
+      eyebrow="Why partners choose us"
+      title="The standard others are measured by."
+      [centered]="true"
+    />
+    <div class="pillars">
+      @for (pillar of pillars; track pillar.title; let i = $index) {
+        <div class="pillar" appReveal [revealDelay]="(i % 3) * 110">
+          <span class="pillar-icon"><app-icon [name]="pillar.icon" /></span>
+          <h3>{{ pillar.title }}</h3>
+          <p>{{ pillar.text }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Process -->
+<section class="section section-dark process">
+  <div class="container">
+    <app-section-heading
+      eyebrow="From temple to salon"
+      title="A journey of care, in five steps."
+      subtitle="Our process is slow by design. Nothing is rushed, stripped or disguised."
+      [light]="true"
+    />
+    <ol class="steps">
+      @for (step of steps; track step.title; let i = $index) {
+        <li appReveal [revealDelay]="i * 120">
+          <span class="step-no">0{{ i + 1 }}</span>
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.text }}</p>
+        </li>
+      }
+    </ol>
+    <a routerLink="/process" class="btn btn-outline-light">Our process & quality standards <app-icon name="arrow" /></a>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="section section-sand">
+  <div class="container">
+    <app-section-heading eyebrow="Kind words" title="Trusted across continents." [centered]="true" />
+    <div class="quotes">
+      @for (t of testimonials; track t.name; let i = $index) {
+        <figure class="quote" appReveal [revealDelay]="i * 120">
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <blockquote>{{ t.quote }}</blockquote>
+          <figcaption>
+            <strong>{{ t.name }}</strong>
+            <span>{{ t.role }}</span>
+          </figcaption>
+        </figure>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Markets -->
+<section class="section markets">
+  <div class="container markets-grid">
+    <div appReveal>
+      <span class="eyebrow">Global reach</span>
+      <h2 class="display-lg">Shipping to <em>40+ countries</em>, every week.</h2>
+      <p class="lead">
+        Door-to-door express delivery in 3–7 business days, complete export documentation and flexible Incoterms
+        (EXW, FOB, CIF, DAP).
+      </p>
+    </div>
+    <ul class="market-list" appReveal [revealDelay]="150">
+      @for (m of markets; track m) {
+        <li><app-icon name="globe" /> {{ m }}</li>
+      }
+    </ul>
+  </div>
+</section>

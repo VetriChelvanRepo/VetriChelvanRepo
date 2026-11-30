@@ -1,0 +1,33 @@
+<section class="page-hero" style="--page-hero-image: url('/images/curls.webp')">
+  <div class="container">
+    <span class="eyebrow">Gallery</span>
+    <h1 class="display-xl">Texture, lustre, <em>movement.</em></h1>
+    <p>Real hair, photographed as it is. Tap any image to view it in full.</p>
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a routerLink="/">Home</a> / Gallery</nav>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="masonry">
+      @for (img of images; track img.src + img.caption; let i = $index) {
+        <button type="button" class="tile img-frame" [class]="img.shape" #tile (click)="open(i, tile)" appReveal [revealDelay]="(i % 4) * 80" [attr.aria-label]="'Open image: ' + img.caption">
+          <img [ngSrc]="img.src" [alt]="img.alt" fill sizes="(max-width: 700px) 100vw, 33vw" />
+          <span class="caption">{{ img.caption }}</span>
+        </button>
+      }
+    </div>
+  </div>
+</section>
+
+@if (current(); as img) {
+  <div #lightbox class="lightbox" role="dialog" (keydown.tab)="trapFocus($any($event))" (keydown.shift.tab)="trapFocus($any($event))" aria-modal="true" [attr.aria-label]="img.caption" (click)="close()">
+    <button type="button" class="lb-btn lb-close" (click)="close()" aria-label="Close"><app-icon name="close" /></button>
+    <button type="button" class="lb-btn lb-prev" (click)="$event.stopPropagation(); step(-1)" aria-label="Previous image"><app-icon name="chevron-left" /></button>
+    <figure (click)="$event.stopPropagation()">
+      <img [src]="img.src" [alt]="img.alt" />
+      <figcaption>{{ img.caption }}</figcaption>
+    </figure>
+    <button type="button" class="lb-btn lb-next" (click)="$event.stopPropagation(); step(1)" aria-label="Next image"><app-icon name="chevron-right" /></button>
+  </div>
+}

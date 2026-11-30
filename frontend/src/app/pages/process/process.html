@@ -1,0 +1,87 @@
+<section class="page-hero" style="--page-hero-image: url('/images/styling.webp')">
+  <div class="container">
+    <span class="eyebrow">Process & quality</span>
+    <h1 class="display-xl">From temple <em>to salon.</em></h1>
+    <p>
+      Six careful stages separate a temple offering from a finished bundle. We never rush, strip or disguise — so the
+      hair you receive is as healthy as the day it was donated.
+    </p>
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a routerLink="/">Home</a> / Process & quality</nav>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <ol class="timeline">
+      @for (step of steps; track step.title; let i = $index; let odd = $odd) {
+        <li class="row" [class.flip]="odd">
+          <div class="img-frame media" appReveal>
+            <img [ngSrc]="step.image" [alt]="step.title" fill sizes="(max-width: 900px) 100vw, 45vw" />
+          </div>
+          <div class="copy" appReveal [revealDelay]="120">
+            <span class="no">Step 0{{ i + 1 }}</span>
+            <h2 class="display-md">{{ step.title }}</h2>
+            <p class="lead">{{ step.text }}</p>
+          </div>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<section class="section section-dark">
+  <div class="container">
+    <app-section-heading
+      eyebrow="Quality assurance"
+      title="Our five-point inspection."
+      subtitle="Every single batch passes all five checks before it can be packed — no exceptions."
+      [light]="true"
+    />
+    <div class="checks">
+      @for (c of checks; track c.title; let i = $index) {
+        <div class="check" appReveal [revealDelay]="i * 90">
+          <app-icon [name]="c.icon" />
+          <h3>{{ c.title }}</h3>
+          <p>{{ c.text }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <app-section-heading
+      eyebrow="Grading standards"
+      title="Honest grading, clearly explained."
+      subtitle="Drawn grades describe how many strands reach the full stated length."
+    />
+    <div class="table-wrap" appReveal>
+      <table class="table">
+        <thead>
+          <tr><th>Grade</th><th>Strands at full length</th><th>Look</th><th>Best for</th></tr>
+        </thead>
+        <tbody>
+          @for (g of grades; track g.grade) {
+            <tr><td><strong>{{ g.grade }}</strong></td><td>{{ g.fullLength }}</td><td>{{ g.look }}</td><td>{{ g.bestFor }}</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section section-sand">
+  <div class="container">
+    <app-section-heading eyebrow="Shipping & payment" title="Seamless export, end to end." [centered]="true" />
+    <div class="logistics">
+      @for (l of logistics; track l.title; let i = $index) {
+        <div class="item" appReveal [revealDelay]="i * 90">
+          <span class="ico"><app-icon [name]="l.icon" /></span>
+          <h3>{{ l.title }}</h3>
+          <p>{{ l.text }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>

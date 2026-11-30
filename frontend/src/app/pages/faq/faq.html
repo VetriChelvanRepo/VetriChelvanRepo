@@ -1,0 +1,34 @@
+<section class="page-hero" style="--page-hero-image: url('/images/finishing.webp')">
+  <div class="container">
+    <span class="eyebrow">FAQ</span>
+    <h1 class="display-xl">Questions, <em>answered.</em></h1>
+    <p>Everything you need to know about our hair, ordering and shipping. Can't find your answer? Just ask.</p>
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a routerLink="/">Home</a> / FAQ</nav>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container faq">
+    <aside class="side" appReveal>
+      <h2 class="display-md">Still curious?</h2>
+      <p class="muted">Our export team replies within one business day — usually much sooner.</p>
+      <a routerLink="/contact" class="btn">Ask a question <app-icon name="arrow" /></a>
+    </aside>
+    <div class="groups">
+      @for (group of groups; track group.title) {
+        <div class="group" appReveal>
+          <h2 class="eyebrow">{{ group.title }}</h2>
+          @for (item of group.items; track item.q; let first = $first) {
+            <details [open]="first">
+              <summary>
+                <span>{{ item.q }}</span>
+                <span class="plus" aria-hidden="true"></span>
+              </summary>
+              <p>{{ item.a }}</p>
+            </details>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</section>

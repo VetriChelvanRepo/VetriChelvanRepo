@@ -1,0 +1,25 @@
+main {
+  display: block;
+  min-height: 60vh;
+}
+
+.whatsapp-fab {
+  position: fixed;
+  right: clamp(1rem, 3vw, 2rem);
+  bottom: clamp(1rem, 3vw, 2rem);
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #1f7a4d;
+  color: #fff;
+  font-size: 1.6rem;
+  box-shadow: 0 18px 40px -12px rgba(21, 17, 15, 0.5);
+  transition: transform 0.4s var(--ease), background 0.4s var(--ease);
+}
+.whatsapp-fab:hover {
+  transform: translateY(-4px) scale(1.04);
+  background: #19663f;
+}

@@ -1,0 +1,67 @@
+<section class="page-hero" style="--page-hero-image: url('/images/heritage.webp')">
+  <div class="container">
+    <span class="eyebrow">About us</span>
+    <h1 class="display-xl">A family craft, <em>shared with the world.</em></h1>
+    <p>
+      What began as a small sorting workshop in Chennai is today a trusted export house — still family-run, still
+      obsessive about quality.
+    </p>
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a routerLink="/">Home</a> / About</nav>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container story">
+    <div class="copy">
+      <app-section-heading eyebrow="Our story" title="Built on trust, one bundle at a time." />
+      <div appReveal [revealDelay]="100">
+        <p class="lead">
+          {{ site.name }} was founded in {{ site.founded }} with a simple belief: the world deserves honest Indian hair.
+          At a time when blended and chemically processed hair was sold as “raw”, we chose to do things differently.
+        </p>
+        <p class="muted">
+          We source directly from temples and rural donors in Tamil Nadu and Andhra Pradesh, process everything
+          in-house and ship straight to our partners. No middlemen, no shortcuts — and complete traceability from
+          source to salon chair.
+        </p>
+        <p class="muted">
+          Today our team of 120 sorters, artisans and quality specialists serves salons, distributors and luxury brands
+          across North America, Europe, Africa, the Middle East and Asia.
+        </p>
+      </div>
+    </div>
+    <div class="collage" appReveal [revealDelay]="150">
+      <div class="img-frame a"><img ngSrc="/images/waves.webp" alt="Natural wavy hair" fill sizes="(max-width: 900px) 60vw, 30vw" /></div>
+      <div class="img-frame b"><img ngSrc="/images/curls.webp" alt="Natural curly hair" fill sizes="(max-width: 900px) 50vw, 22vw" /></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-sand">
+  <div class="container">
+    <app-section-heading eyebrow="What we stand for" title="Our values." [centered]="true" />
+    <div class="values">
+      @for (v of values; track v.title; let i = $index) {
+        <div class="value" appReveal [revealDelay]="i * 100">
+          <app-icon [name]="v.icon" />
+          <h3>{{ v.title }}</h3>
+          <p>{{ v.text }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <app-section-heading eyebrow="Milestones" title="Our journey so far." />
+    <ol class="milestones">
+      @for (m of milestones; track m.year; let i = $index) {
+        <li appReveal [revealDelay]="i * 100">
+          <span class="year">{{ m.year }}</span>
+          <p>{{ m.text }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
