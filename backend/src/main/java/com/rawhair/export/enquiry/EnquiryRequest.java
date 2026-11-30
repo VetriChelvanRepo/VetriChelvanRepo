@@ -15,4 +15,20 @@ public record EnquiryRequest(
         @NotBlank @Size(min = 10, max = 4000) String message,
         /* Honeypot field: humans never see it, so any value marks the submission as spam. */
         String website) {
+
+    /* Trim before validation so padding can't satisfy the length limits. */
+    public EnquiryRequest {
+        name = strip(name);
+        email = strip(email);
+        phone = strip(phone);
+        company = strip(company);
+        country = strip(country);
+        productInterest = strip(productInterest);
+        quantity = strip(quantity);
+        message = strip(message);
+    }
+
+    private static String strip(String value) {
+        return value == null ? null : value.strip();
+    }
 }
