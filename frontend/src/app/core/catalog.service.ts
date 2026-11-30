@@ -25,7 +25,7 @@ export class CatalogService {
       .get<Product[]>(`${environment.apiBaseUrl}/products`)
       .pipe(catchError(() => of(null)))
       .subscribe((list) => {
-        if (Array.isArray(list) && list.length > 0) {
+        if (Array.isArray(list)) {
           this.products.set(list);
         }
       });
